@@ -1,12 +1,73 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
-    </head>
-    <body>
-        <div id="app"></div>
-        <script type="module" src="/src/main.js"></script>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EOD Chart</title>
+  </head>
+  <body>
+    <div id="widget">
+      <section class="panel glass" aria-label="End of day price chart">
+        <header class="head">
+          <div class="id">
+            <span class="ticker" id="ticker">AAPL</span>
+            <span class="name" id="name"></span>
+          </div>
+          <div class="quote">
+            <span class="price" id="price">–</span>
+            <span class="chg" id="chg">–</span>
+          </div>
+          <span class="stale" id="stale" role="status">Stale</span>
+          <button class="icon-btn" id="share" type="button" aria-label="Share instrument to linked widgets" title="Share instrument">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          </button>
+        </header>
+
+        <div class="ranges" id="ranges" role="group" aria-label="Time range"></div>
+
+        <div class="body">
+          <div class="state loading" id="state-loading" role="status" aria-label="Loading">
+            <div class="skeleton"></div>
+          </div>
+
+          <div class="state msg" id="state-empty">
+            <p class="msg-title">No prices for this range</p>
+            <p class="msg-sub" id="empty-sub">Try a longer range to see more history.</p>
+            <button class="btn" id="empty-action" type="button">Show 1 year</button>
+          </div>
+
+          <div class="state msg" id="state-error" role="alert">
+            <p class="msg-title" id="error-title">Couldn't load prices</p>
+            <p class="msg-sub" id="error-sub"></p>
+            <button class="btn" id="error-retry" type="button">Retry</button>
+          </div>
+
+          <div class="state msg" id="state-connect" role="alert">
+            <p class="msg-title">Connect your data source</p>
+            <p class="msg-sub" id="connect-sub">Connect the market data connector in Manage Connectors, then retry.</p>
+            <button class="btn" id="connect-retry" type="button">Retry</button>
+          </div>
+
+          <div class="state data" id="state-data">
+            <div class="chart-host">
+              <div class="chart" id="chart"></div>
+              <div class="tip" id="tip" role="status" aria-live="off">
+                <span id="tip-date"></span>
+                <span id="tip-close"></span>
+                <span id="tip-vol"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="foot" id="foot">
+          <label class="date"><span>From</span><input type="date" id="from" /></label>
+          <label class="date"><span>To</span><input type="date" id="to" /></label>
+          <button class="btn small" id="apply" type="button">Apply</button>
+          <span class="foot-msg" id="foot-msg" role="status"></span>
+        </footer>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
